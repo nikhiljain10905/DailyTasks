@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>My To-Do App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+
+<body>
+    <header>
+        <div class="banner">
+            <h1>📝 DailyTasks</h1>
+        </div>
+    </header>
+
+    <main>
+        <section class="todo-section">
+            <h2>Your Tasks</h2>
+            <form action="/add" method="post" class="add-form">
+                <input type="text" name="task" placeholder="New Task" required />
+                <button type="submit" class="blue">Add</button>
+            </form>
+
+            <form action="/clear" method="get">
+                <button type="submit" class="red clear-btn">Clear All Tasks</button>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Task</th>
+                        <th>Status</th>
+                        <th>Change</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in tasks %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td class="task-cell">{{ t.task }}</td>
+                        <td>
+                            {% if t.status == "Pending" %}
+                            <span class="badge pending">Pending</span>
+                            {% elif t.status == "Working" %}
+                            <span class="badge working">Working</span>
+                            {% else %}
+                            <span class="badge done">Done</span>
+                            {% endif %}
+                        </td>
+                        <td class="change-cell">
+                            <a href="/prev/{{ t.id }}" class="btn prev-btn">Prev</a>
+                            <a href="/next/{{ t.id }}" class="btn next-btn">Next</a>
+                            <a href="/delete/{{ t.id }}" class="btn delete-btn">Delete</a>
+
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+
+</html>
